@@ -1,0 +1,6 @@
+kode,modul,nama,spesifikasi,qty,satuan,jenis,material,sumber,harga_nilai,harga_tanggal,harga_status,lead_time_hari,bekas,impor,pengganti,alasan_c,ukuran_rancang,ukuran_stok_terdekat,ukuran_toleransi,ukuran_satuan
+SINTETIS-01,pengarah,Busing contoh,diameter dalam 18 mm panjang 31 mm,3,pcs,beli,,Pemasok Fiktif A;Pemasok Fiktif B;Pemasok Fiktif C,73500,2026-12-03,asumsi,4,tidak,tidak,,,,,,
+SINTETIS-02,pengarah,Rol contoh,diameter 44 mm panjang 76 mm,5,pcs,beli,,Pemasok Fiktif A;Pemasok Fiktif B,56800,2026-12-04,penawaran,12,tidak,tidak,rol 46 mm dengan spacer,,,,,
+SINTETIS-03,pengarah,Troli contoh,jarak sumbu roda 330 mm kapasitas 125 kg,2,unit,beli-pesan,,Pemasok Fiktif C,1375000,2026-12-06,penawaran,28,tidak,tidak,,jarak sumbu perlu pesanan khusus,,,,
+SINTETIS-04,dudukan,Profil contoh,"hollow 90x24x1,7 L=515 mm",6,pcs,potong,baja karbon,,,,,,,,,,,,,
+SINTETIS-05,dudukan,Pipa contoh,diameter luar 38.6 mm tebal 1.8 mm,2,batang,beli,,Pemasok Fiktif A;Pemasok Fiktif B;Pemasok Fiktif C,267500,2026-12-07,asumsi,5,tidak,tidak,,,38.5,38.6,0.25,mm

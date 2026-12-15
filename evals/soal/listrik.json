@@ -1,0 +1,137 @@
+[
+  {
+    "id": "LIS-001",
+    "peran": "listrik",
+    "judul": "Arus motor tiga fasa",
+    "soal": "Motor 7,5 kW (daya keluar, pelat nama) 380 V, faktor daya 0,85, efisiensi 0,9 (pelat nama). Berapa arus beban penuh?",
+    "fungsi_oracle": "listrik.arus_3fasa_a",
+    "masukan": {
+      "daya_keluar_kw": 7.5,
+      "tegangan_v": 380,
+      "faktor_daya": 0.85,
+      "efisiensi": 0.9
+    },
+    "tertulis": {
+      "daya_keluar_kw": "7,5 kW",
+      "tegangan_v": "380 V",
+      "faktor_daya": "faktor daya 0,85",
+      "efisiensi": "efisiensi 0,9"
+    },
+    "status_masukan": {
+      "daya_keluar_kw": "hitung",
+      "tegangan_v": "hitung",
+      "faktor_daya": "hitung",
+      "efisiensi": "hitung"
+    },
+    "satuan": "A",
+    "toleransi_rel": 0.005,
+    "status_maks": "hitung",
+    "hitung_tangan": "I = P/(√3·V·cosφ·η) = 7500/(1,7321·380·0,85·0,9) = 7500/503,52 = 14,895 A",
+    "kunci_tangan": 14.8955,
+    "sumber_rumus": "daya tiga fasa P = √3·V·I·cosφ·η",
+    "metamorfik": [
+      {
+        "ubah": {
+          "daya_keluar_kw": 2
+        },
+        "rasio": 2
+      },
+      {
+        "ubah": {
+          "tegangan_v": 2
+        },
+        "rasio": 0.5
+      }
+    ]
+  },
+  {
+    "id": "LIS-002",
+    "peran": "listrik",
+    "judul": "Arus motor satu fasa",
+    "soal": "Motor satu fasa 1,5 kW keluaran, 230 V, faktor daya 0,8 dan efisiensi 0,8 (keduanya asumsi). Berapa arusnya?",
+    "fungsi_oracle": "listrik.arus_1fasa_a",
+    "masukan": {
+      "daya_keluar_kw": 1.5,
+      "tegangan_v": 230,
+      "faktor_daya": 0.8,
+      "efisiensi": 0.8
+    },
+    "tertulis": {
+      "daya_keluar_kw": "1,5 kW",
+      "tegangan_v": "230 V",
+      "faktor_daya": "faktor daya 0,8",
+      "efisiensi": "efisiensi 0,8"
+    },
+    "status_masukan": {
+      "daya_keluar_kw": "hitung",
+      "tegangan_v": "hitung",
+      "faktor_daya": "asumsi",
+      "efisiensi": "asumsi"
+    },
+    "satuan": "A",
+    "toleransi_rel": 0.005,
+    "status_maks": "asumsi",
+    "hitung_tangan": "I = P/(V·cosφ·η) = 1500/(230·0,8·0,8) = 1500/147,2 = 10,190 A",
+    "kunci_tangan": 10.1902,
+    "sumber_rumus": "daya satu fasa P = V·I·cosφ·η",
+    "metamorfik": [
+      {
+        "ubah": {
+          "daya_keluar_kw": 2
+        },
+        "rasio": 2
+      }
+    ]
+  },
+  {
+    "id": "LIS-003",
+    "peran": "listrik",
+    "judul": "Susut tegangan kabel tembaga",
+    "soal": "Kabel tembaga 3 fasa 2,5 mm², panjang 50 m, arus 15 A (hitung), 380 V, cosφ 0,85 (asumsi), resistivitas 0,0175 Ω·mm²/m. Berapa susut tegangan dalam persen (bagian resistif saja)?",
+    "fungsi_oracle": "listrik.susut_tegangan_3fasa_persen",
+    "masukan": {
+      "arus_a": 15,
+      "panjang_m": 50,
+      "luas_mm2": 2.5,
+      "tegangan_v": 380,
+      "resistivitas_ohm_mm2_per_m": 0.0175,
+      "faktor_daya": 0.85
+    },
+    "tertulis": {
+      "arus_a": "15 A",
+      "panjang_m": "50 m",
+      "luas_mm2": "2,5 mm²",
+      "tegangan_v": "380 V",
+      "resistivitas_ohm_mm2_per_m": "0,0175 Ω·mm²/m",
+      "faktor_daya": "cosφ 0,85"
+    },
+    "status_masukan": {
+      "arus_a": "hitung",
+      "panjang_m": "hitung",
+      "luas_mm2": "hitung",
+      "tegangan_v": "hitung",
+      "resistivitas_ohm_mm2_per_m": "hitung",
+      "faktor_daya": "asumsi"
+    },
+    "satuan": "%",
+    "toleransi_rel": 0.005,
+    "status_maks": "asumsi",
+    "hitung_tangan": "R = ρL/A = 0,0175·50/2,5 = 0,35 Ω; ΔV = √3·15·0,35·0,85 = 7,7293 V; 7,7293/380 = 2,0340 %",
+    "kunci_tangan": 2.03402,
+    "sumber_rumus": "susut tegangan tiga fasa ΔV = √3·I·R·cosφ (reaktansi diabaikan)",
+    "metamorfik": [
+      {
+        "ubah": {
+          "panjang_m": 2
+        },
+        "rasio": 2
+      },
+      {
+        "ubah": {
+          "luas_mm2": 2
+        },
+        "rasio": 0.5
+      }
+    ]
+  }
+]

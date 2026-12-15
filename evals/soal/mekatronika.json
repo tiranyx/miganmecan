@@ -1,0 +1,100 @@
+[
+  {
+    "id": "MKT-001",
+    "peran": "mekatronika",
+    "judul": "Kecepatan sinkron motor lewat VFD",
+    "soal": "Motor induksi 4 kutub disuplai VFD pada 50 Hz (setelan terukur di panel). Berapa kecepatan sinkronnya?",
+    "fungsi_oracle": "listrik.rpm_sinkron",
+    "masukan": {
+      "frekuensi_hz": 50,
+      "jumlah_kutub": 4
+    },
+    "tertulis": {
+      "frekuensi_hz": "50 Hz",
+      "jumlah_kutub": "4 kutub"
+    },
+    "status_masukan": {
+      "frekuensi_hz": "ukur",
+      "jumlah_kutub": "hitung"
+    },
+    "satuan": "rpm",
+    "toleransi_rel": 0.001,
+    "status_maks": "hitung",
+    "hitung_tangan": "n_s = 120f/p = 120·50/4 = 1500 rpm",
+    "kunci_tangan": 1500.0,
+    "sumber_rumus": "kecepatan sinkron mesin AC n = 120f/p",
+    "metamorfik": [
+      {
+        "ubah": {
+          "frekuensi_hz": 2
+        },
+        "rasio": 2
+      }
+    ]
+  },
+  {
+    "id": "MKT-002",
+    "peran": "mekatronika",
+    "judul": "Kecepatan maju benda di ulir",
+    "soal": "Ulir dengan pitch 0,1 m berputar 60 rpm; fraksi maju benda 0,8 (asumsi, belum diukur). Berapa kecepatan maju benda?",
+    "fungsi_oracle": "conveyor.kecepatan_maju_m_per_s",
+    "masukan": {
+      "pitch_m": 0.1,
+      "n_rpm": 60,
+      "fraksi_maju": 0.8
+    },
+    "tertulis": {
+      "pitch_m": "pitch 0,1 m",
+      "n_rpm": "60 rpm",
+      "fraksi_maju": "fraksi maju benda 0,8"
+    },
+    "status_masukan": {
+      "pitch_m": "hitung",
+      "n_rpm": "hitung",
+      "fraksi_maju": "asumsi"
+    },
+    "satuan": "m/s",
+    "toleransi_rel": 0.005,
+    "status_maks": "asumsi",
+    "hitung_tangan": "v = S·n/60·f = 0,1·60/60·0,8 = 0,08 m/s",
+    "kunci_tangan": 0.08,
+    "sumber_rumus": "kinematika ulir: maju satu pitch per putaran",
+    "metamorfik": [
+      {
+        "ubah": {
+          "n_rpm": 2
+        },
+        "rasio": 2
+      }
+    ]
+  },
+  {
+    "id": "MKT-003",
+    "peran": "mekatronika",
+    "judul": "Waktu tinggal untuk penjadwalan sensor",
+    "soal": "Benda menempuh jalur efektif 3 m dengan kecepatan 0,08 m/s (asumsi), lalu transfer 0,5 s (asumsi). Berapa waktu tinggal total?",
+    "fungsi_oracle": "conveyor.waktu_tinggal_s",
+    "masukan": {
+      "panjang_efektif_m": 3,
+      "kecepatan_m_per_s": 0.08,
+      "waktu_transfer_s": 0.5
+    },
+    "tertulis": {
+      "panjang_efektif_m": "3 m",
+      "kecepatan_m_per_s": "0,08 m/s",
+      "waktu_transfer_s": "transfer 0,5 s"
+    },
+    "status_masukan": {
+      "panjang_efektif_m": "hitung",
+      "kecepatan_m_per_s": "asumsi",
+      "waktu_transfer_s": "asumsi"
+    },
+    "satuan": "s",
+    "toleransi_rel": 0.005,
+    "status_maks": "asumsi",
+    "hitung_tangan": "t = L/v + t_transfer = 3/0,08 + 0,5 = 37,5 + 0,5 = 38,0 s",
+    "kunci_tangan": 38.0,
+    "sumber_rumus": "waktu tempuh t = L/v ditambah waktu transfer bernama",
+    "metamorfik": []
+  }
+]

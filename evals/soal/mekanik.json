@@ -1,0 +1,254 @@
+[
+  {
+    "id": "MEK-001",
+    "peran": "mekanik",
+    "judul": "Torsi poros motor",
+    "soal": "Motor menggerakkan poros dengan daya 7,5 kW (asumsi, belum ada data pelat nama) pada 1450 rpm. Berapa torsi poros?",
+    "fungsi_oracle": "mekanik.torsi_nm",
+    "masukan": {
+      "daya_kw_": 7.5,
+      "n_rpm": 1450
+    },
+    "tertulis": {
+      "daya_kw_": "7,5 kW",
+      "n_rpm": "1450 rpm"
+    },
+    "status_masukan": {
+      "daya_kw_": "asumsi",
+      "n_rpm": "hitung"
+    },
+    "satuan": "N·m",
+    "toleransi_rel": 0.005,
+    "status_maks": "asumsi",
+    "hitung_tangan": "T = P/ω = 7500 / (2π·1450/60) = 7500 / 151,844 = 49,393 N·m",
+    "kunci_tangan": 49.3929,
+    "sumber_rumus": "hubungan daya–torsi P = T·ω",
+    "metamorfik": [
+      {
+        "ubah": {
+          "daya_kw_": 2
+        },
+        "rasio": 2
+      },
+      {
+        "ubah": {
+          "n_rpm": 2
+        },
+        "rasio": 0.5
+      }
+    ]
+  },
+  {
+    "id": "MEK-002",
+    "peran": "mekanik",
+    "judul": "Diameter poros pejal akibat torsi",
+    "soal": "Poros pejal menerima torsi 500 N·m (hasil hitung dari data motor terukur). Tegangan geser izin 40 MPa (asumsi screening). Berapa diameter minimum?",
+    "fungsi_oracle": "mekanik.diameter_poros_torsi_m",
+    "masukan": {
+      "torsi_nm_": 500,
+      "tegangan_geser_izin_pa": 40000000.0
+    },
+    "tertulis": {
+      "torsi_nm_": "500 N·m",
+      "tegangan_geser_izin_pa": "40 MPa"
+    },
+    "status_masukan": {
+      "torsi_nm_": "hitung",
+      "tegangan_geser_izin_pa": "asumsi"
+    },
+    "satuan": "m",
+    "toleransi_rel": 0.005,
+    "status_maks": "asumsi",
+    "hitung_tangan": "d = (16T/(πτ))^(1/3) = (8000 / 1,25664e8)^(1/3) = (6,3662e-5)^(1/3) = 0,039929 m",
+    "kunci_tangan": 0.0399295,
+    "sumber_rumus": "tegangan geser torsi poros pejal τ = 16T/(πd³)",
+    "metamorfik": [
+      {
+        "ubah": {
+          "torsi_nm_": 8
+        },
+        "rasio": 2
+      }
+    ]
+  },
+  {
+    "id": "MEK-003",
+    "peran": "mekanik",
+    "judul": "Lendutan balok rangka beban merata",
+    "soal": "Balok rangka pipa kotak 50×50×3 mm (I = 2,08492e-7 m⁴), bentang 2 m tumpuan sederhana, beban merata 2000 N/m (asumsi), E = 200 GPa. Berapa lendutan maksimum?",
+    "fungsi_oracle": "mekanik.balok_sederhana_merata",
+    "kunci_keluaran": "defleksi_maks_m",
+    "masukan": {
+      "w_n_per_m": 2000,
+      "panjang_m": 2,
+      "e_pa": 200000000000.0,
+      "i_m4": 2.08492e-07
+    },
+    "tertulis": {
+      "w_n_per_m": "2000 N/m",
+      "panjang_m": "bentang 2 m",
+      "e_pa": "200 GPa",
+      "i_m4": "2,08492e-7 m⁴"
+    },
+    "status_masukan": {
+      "w_n_per_m": "asumsi",
+      "panjang_m": "hitung",
+      "e_pa": "hitung",
+      "i_m4": "hitung"
+    },
+    "satuan": "m",
+    "toleransi_rel": 0.005,
+    "status_maks": "asumsi",
+    "hitung_tangan": "δ = 5wL⁴/(384EI) = 5·2000·16 / (384·200e9·2,08492e-7) = 160000 / 1,60122e7 = 0,0099924 m",
+    "kunci_tangan": 0.00999239,
+    "sumber_rumus": "balok tumpuan sederhana beban merata δ = 5wL⁴/(384EI)",
+    "metamorfik": [
+      {
+        "ubah": {
+          "panjang_m": 2
+        },
+        "rasio": 16
+      },
+      {
+        "ubah": {
+          "w_n_per_m": 2
+        },
+        "rasio": 2
+      },
+      {
+        "ubah": {
+          "i_m4": 2
+        },
+        "rasio": 0.5
+      }
+    ]
+  },
+  {
+    "id": "MEK-004",
+    "peran": "mekanik",
+    "judul": "Umur bantalan bola",
+    "soal": "Bantalan bola dengan beban dinamis dasar C = 30 kN (katalog) menerima beban ekuivalen 3 kN (asumsi) pada 500 rpm. Berapa umur L10 dalam jam?",
+    "fungsi_oracle": "mekanik.umur_bantalan_jam",
+    "masukan": {
+      "beban_dinamis_c_n": 30000,
+      "beban_ekuivalen_p_n": 3000,
+      "n_rpm": 500,
+      "jenis": "bola"
+    },
+    "tertulis": {
+      "beban_dinamis_c_n": "C = 30 kN",
+      "beban_ekuivalen_p_n": "3 kN",
+      "n_rpm": "500 rpm",
+      "jenis": "Bantalan bola"
+    },
+    "status_masukan": {
+      "beban_dinamis_c_n": "hitung",
+      "beban_ekuivalen_p_n": "asumsi",
+      "n_rpm": "hitung",
+      "jenis": "hitung"
+    },
+    "satuan": "jam",
+    "toleransi_rel": 0.005,
+    "status_maks": "asumsi",
+    "hitung_tangan": "L10h = 10⁶/(60n) · (C/P)³ = 10⁶/30000 · 10³ = 33333 jam",
+    "kunci_tangan": 33333.3,
+    "sumber_rumus": "umur nominal bantalan gelinding L10 = (C/P)^p, p = 3 untuk bola",
+    "metamorfik": [
+      {
+        "ubah": {
+          "beban_ekuivalen_p_n": 2
+        },
+        "rasio": 0.125
+      }
+    ]
+  },
+  {
+    "id": "MEK-005",
+    "peran": "mekanik",
+    "judul": "Daya gesek kontak sikat",
+    "soal": "Sikat menggosok permukaan dengan gaya gesek 120 N (asumsi) pada kecepatan relatif 2,5 m/s (hitung dari putaran dan jari-jari). Sikat menyentuh benda dengan fraksi kontak 0,4 (asumsi). Berapa daya gesek rata-rata?",
+    "fungsi_oracle": "mekanik.daya_kontak_kw",
+    "masukan": {
+      "gaya_n": 120,
+      "kecepatan_m_per_s": 2.5,
+      "fraksi_kontak": 0.4
+    },
+    "tertulis": {
+      "gaya_n": "120 N",
+      "kecepatan_m_per_s": "2,5 m/s",
+      "fraksi_kontak": "fraksi kontak 0,4"
+    },
+    "status_masukan": {
+      "gaya_n": "asumsi",
+      "kecepatan_m_per_s": "hitung",
+      "fraksi_kontak": "asumsi"
+    },
+    "satuan": "kW",
+    "toleransi_rel": 0.005,
+    "status_maks": "asumsi",
+    "hitung_tangan": "P = F·v·f / 1000 = 120 × 2,5 × 0,4 / 1000 = 120 / 1000 = 0,12 kW",
+    "kunci_tangan": 0.12,
+    "sumber_rumus": "daya gaya gesek P = F·v (kerja per satuan waktu), dikali fraksi waktu kontak",
+    "metamorfik": [
+      {
+        "ubah": {
+          "gaya_n": 2
+        },
+        "rasio": 2
+      },
+      {
+        "ubah": {
+          "fraksi_kontak": 0.5
+        },
+        "rasio": 0.5
+      }
+    ]
+  },
+  {
+    "id": "MEK-006",
+    "peran": "mekanik",
+    "judul": "Torsi ulir pendorong benda diskrit",
+    "soal": "Ulir mendorong 8 benda sekaligus (hitung dari pitch dan panjang jalur). Gaya tangensial ekuivalen tiap benda 15 N (asumsi), jari-jari efektif sirip 0,1 m, dan torsi kosong 5 N·m (terukur saat ulir jalan tanpa benda). Berapa torsi poros ulir?",
+    "fungsi_oracle": "conveyor.torsi_screw_butir_nm",
+    "masukan": {
+      "butir_terbebani": 8,
+      "gaya_per_butir_n": 15,
+      "jari_jari_m": 0.1,
+      "torsi_kosong_nm": 5
+    },
+    "tertulis": {
+      "butir_terbebani": "8 benda",
+      "gaya_per_butir_n": "15 N",
+      "jari_jari_m": "0,1 m",
+      "torsi_kosong_nm": "5 N·m"
+    },
+    "status_masukan": {
+      "butir_terbebani": "hitung",
+      "gaya_per_butir_n": "asumsi",
+      "jari_jari_m": "hitung",
+      "torsi_kosong_nm": "ukur"
+    },
+    "satuan": "N·m",
+    "toleransi_rel": 0.005,
+    "status_maks": "asumsi",
+    "hitung_tangan": "T = n·F·r + T0 = 8 × 15 × 0,1 + 5 = 12 + 5 = 17 N·m",
+    "kunci_tangan": 17.0,
+    "sumber_rumus": "keseimbangan momen: torsi = jumlah gaya tangensial × jari-jari + torsi kosong (model screening)",
+    "metamorfik": [
+      {
+        "ubah": {
+          "gaya_per_butir_n": 2,
+          "torsi_kosong_nm": 2
+        },
+        "rasio": 2
+      },
+      {
+        "ubah": {
+          "butir_terbebani": 0.5,
+          "torsi_kosong_nm": 0.5
+        },
+        "rasio": 0.5
+      }
+    ]
+  }
+]

@@ -1,0 +1,134 @@
+[
+  {
+    "id": "MAN-001",
+    "peran": "manufaktur",
+    "judul": "Kapasitas curah konveyor ulir",
+    "soal": "Konveyor ulir D = 0,2 m, poros 0,06 m, pitch 0,2 m, 60 rpm, fraksi isi 0,3 (asumsi screening). Berapa kapasitas volumetrik?",
+    "fungsi_oracle": "conveyor.kapasitas_curah_m3_per_jam",
+    "masukan": {
+      "diameter_luar_m": 0.2,
+      "diameter_poros_m": 0.06,
+      "pitch_m": 0.2,
+      "n_rpm": 60,
+      "fraksi_isi": 0.3
+    },
+    "tertulis": {
+      "diameter_luar_m": "D = 0,2 m",
+      "diameter_poros_m": "poros 0,06 m",
+      "pitch_m": "pitch 0,2 m",
+      "n_rpm": "60 rpm",
+      "fraksi_isi": "fraksi isi 0,3"
+    },
+    "status_masukan": {
+      "diameter_luar_m": "hitung",
+      "diameter_poros_m": "hitung",
+      "pitch_m": "hitung",
+      "n_rpm": "hitung",
+      "fraksi_isi": "asumsi"
+    },
+    "satuan": "m³/jam",
+    "toleransi_rel": 0.005,
+    "status_maks": "asumsi",
+    "hitung_tangan": "Q = 60·(π/4)(D²−d²)·S·n·φ = 60·0,028589·0,2·60·0,3 = 6,1751 m³/jam",
+    "kunci_tangan": 6.17511,
+    "sumber_rumus": "kapasitas volumetrik konveyor ulir",
+    "metamorfik": [
+      {
+        "ubah": {
+          "n_rpm": 2
+        },
+        "rasio": 2
+      },
+      {
+        "ubah": {
+          "fraksi_isi": 0.5
+        },
+        "rasio": 0.5
+      }
+    ]
+  },
+  {
+    "id": "MAN-002",
+    "peran": "manufaktur",
+    "judul": "Laju produksi dengan hukum Little",
+    "soal": "Dalam satu lajur selalu ada 20 benda (asumsi) dan waktu tinggal 30 s (hitung). Berapa laju benda per jam?",
+    "fungsi_oracle": "conveyor.laju_butir_per_jam",
+    "masukan": {
+      "butir_dalam_jalur": 20,
+      "waktu_tinggal_s_": 30
+    },
+    "tertulis": {
+      "butir_dalam_jalur": "20 benda",
+      "waktu_tinggal_s_": "30 s"
+    },
+    "status_masukan": {
+      "butir_dalam_jalur": "asumsi",
+      "waktu_tinggal_s_": "hitung"
+    },
+    "satuan": "butir/jam",
+    "toleransi_rel": 0.005,
+    "status_maks": "asumsi",
+    "hitung_tangan": "laju = N/t = 20/30·3600 = 2400 butir/jam",
+    "kunci_tangan": 2400.0,
+    "sumber_rumus": "hukum Little: L = λ·W",
+    "metamorfik": [
+      {
+        "ubah": {
+          "butir_dalam_jalur": 2
+        },
+        "rasio": 2
+      },
+      {
+        "ubah": {
+          "waktu_tinggal_s_": 2
+        },
+        "rasio": 0.5
+      }
+    ]
+  },
+  {
+    "id": "MAN-003",
+    "peran": "manufaktur",
+    "judul": "Putaran ulir untuk target laju",
+    "soal": "Target 2400 benda/jam per lajur (target), 20 benda di jalur, jalur efektif 3 m, pitch 0,1 m, fraksi maju 0,8 (asumsi), waktu transfer 0 s. Berapa rpm ulir?",
+    "fungsi_oracle": "conveyor.rpm_untuk_laju",
+    "masukan": {
+      "target_butir_per_jam": 2400,
+      "butir_dalam_jalur": 20,
+      "panjang_efektif_m": 3,
+      "pitch_m": 0.1,
+      "fraksi_maju": 0.8,
+      "waktu_transfer_s": 0.0
+    },
+    "tertulis": {
+      "target_butir_per_jam": "2400 benda/jam",
+      "butir_dalam_jalur": "20 benda",
+      "panjang_efektif_m": "3 m",
+      "pitch_m": "pitch 0,1 m",
+      "fraksi_maju": "fraksi maju 0,8",
+      "waktu_transfer_s": "waktu transfer 0 s"
+    },
+    "status_masukan": {
+      "target_butir_per_jam": "target",
+      "butir_dalam_jalur": "hitung",
+      "panjang_efektif_m": "hitung",
+      "pitch_m": "hitung",
+      "fraksi_maju": "asumsi",
+      "waktu_transfer_s": "hitung"
+    },
+    "satuan": "rpm",
+    "toleransi_rel": 0.005,
+    "status_maks": "asumsi",
+    "hitung_tangan": "t = 20/2400·3600 = 30 s; v = 3/30 = 0,1 m/s; n = v·60/(S·f) = 6/0,08 = 75 rpm",
+    "kunci_tangan": 75.0,
+    "sumber_rumus": "hukum Little + kinematika ulir",
+    "metamorfik": [
+      {
+        "ubah": {
+          "target_butir_per_jam": 2
+        },
+        "rasio": 2
+      }
+    ]
+  }
+]

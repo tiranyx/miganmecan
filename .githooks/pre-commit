@@ -1,0 +1,4 @@
+#!/bin/sh
+# Block commits that contain secrets or confidential project names. Enable: git config core.hooksPath .githooks
+node .githooks/cek-rahasia.mjs || exit 1
+node .githooks/cek-bocor.mjs || exit 1

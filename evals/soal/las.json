@@ -1,0 +1,104 @@
+[
+  {
+    "id": "LAS-001",
+    "peran": "las",
+    "judul": "Throat las sudut",
+    "soal": "Las sudut kaki sama 6 mm (gambar). Berapa throat efektif?",
+    "fungsi_oracle": "las.throat_fillet_m",
+    "masukan": {
+      "kaki_m": 0.006
+    },
+    "tertulis": {
+      "kaki_m": "6 mm"
+    },
+    "status_masukan": {
+      "kaki_m": "hitung"
+    },
+    "satuan": "m",
+    "toleransi_rel": 0.005,
+    "status_maks": "hitung",
+    "hitung_tangan": "a = s·cos45° = 0,006·0,70711 = 0,0042426 m",
+    "kunci_tangan": 0.00424264,
+    "sumber_rumus": "geometri las sudut 45° kaki sama",
+    "metamorfik": [
+      {
+        "ubah": {
+          "kaki_m": 2
+        },
+        "rasio": 2
+      }
+    ]
+  },
+  {
+    "id": "LAS-002",
+    "peran": "las",
+    "judul": "Kapasitas las sudut",
+    "soal": "Las sudut kaki 6 mm, panjang 100 mm, tegangan geser izin throat 100 MPa (asumsi screening). Berapa gaya izin?",
+    "fungsi_oracle": "las.kapasitas_fillet_n",
+    "masukan": {
+      "kaki_m": 0.006,
+      "panjang_las_m": 0.1,
+      "tegangan_geser_izin_pa": 100000000.0
+    },
+    "tertulis": {
+      "kaki_m": "kaki 6 mm",
+      "panjang_las_m": "panjang 100 mm",
+      "tegangan_geser_izin_pa": "100 MPa"
+    },
+    "status_masukan": {
+      "kaki_m": "hitung",
+      "panjang_las_m": "hitung",
+      "tegangan_geser_izin_pa": "asumsi"
+    },
+    "satuan": "N",
+    "toleransi_rel": 0.005,
+    "status_maks": "asumsi",
+    "hitung_tangan": "F = τ·a·L = 100e6·0,0042426·0,1 = 42426 N",
+    "kunci_tangan": 42426.4,
+    "sumber_rumus": "tegangan geser rata-rata pada throat τ = F/(a·L)",
+    "metamorfik": [
+      {
+        "ubah": {
+          "panjang_las_m": 2
+        },
+        "rasio": 2
+      }
+    ]
+  },
+  {
+    "id": "LAS-003",
+    "peran": "las",
+    "judul": "Ukuran kaki las minimum",
+    "soal": "Sambungan menahan 50 kN (hitung dari beban asumsi) dengan las sudut sepanjang 150 mm, tegangan geser izin throat 95 MPa (asumsi). Berapa kaki las minimum?",
+    "fungsi_oracle": "las.kaki_fillet_min_m",
+    "masukan": {
+      "gaya_n": 50000,
+      "panjang_las_m": 0.15,
+      "tegangan_geser_izin_pa": 95000000.0
+    },
+    "tertulis": {
+      "gaya_n": "50 kN",
+      "panjang_las_m": "150 mm",
+      "tegangan_geser_izin_pa": "95 MPa"
+    },
+    "status_masukan": {
+      "gaya_n": "asumsi",
+      "panjang_las_m": "hitung",
+      "tegangan_geser_izin_pa": "asumsi"
+    },
+    "satuan": "m",
+    "toleransi_rel": 0.005,
+    "status_maks": "asumsi",
+    "hitung_tangan": "s = F/(0,70711·L·τ) = 50000/(0,70711·0,15·95e6) = 50000/1,00763e7 = 0,0049621 m",
+    "kunci_tangan": 0.00496215,
+    "sumber_rumus": "kebalikan kapasitas las sudut",
+    "metamorfik": [
+      {
+        "ubah": {
+          "gaya_n": 2
+        },
+        "rasio": 2
+      }
+    ]
+  }
+]

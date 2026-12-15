@@ -1,0 +1,895 @@
+{
+  "standar": "SPT v1.0.0",
+  "catatan": "DIBANGKITKAN oleh buat.mjs indeks — jangan sunting tangan",
+  "dokumen": [
+    {
+      "id": "ARS-000",
+      "jenis": "arsitektur",
+      "judul": "Arsitektur MiganMecan (gambaran besar)",
+      "status": "draft",
+      "cluster": "inti",
+      "terkait": [
+        "NORTH-STAR"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-14",
+      "path": "docs/02-arsitektur/ARSITEKTUR.md"
+    },
+    {
+      "id": "ARS-001",
+      "jenis": "arsitektur",
+      "judul": "Kerangka kerja dan runtime MiganMecan",
+      "status": "aktif",
+      "cluster": "inti",
+      "terkait": [
+        "ARS-000",
+        "D-005",
+        "D-006"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": "docs/02-arsitektur/ARS-001-kerangka-kerja-dan-runti.md"
+    },
+    {
+      "id": "ARS-002",
+      "jenis": "arsitektur",
+      "judul": "Model data dan ERD",
+      "status": "aktif",
+      "cluster": "inti",
+      "terkait": [
+        "ARS-001",
+        "D-002"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-14",
+      "path": "docs/02-arsitektur/ARS-002-model-data-dan-erd.md"
+    },
+    {
+      "id": "CLUSTER-cad-dan-simulasi",
+      "jenis": "cluster",
+      "judul": "CAD dan simulasi",
+      "status": "draft",
+      "cluster": "cad-dan-simulasi",
+      "terkait": [],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": "docs/03-cluster/CLUSTER-cad-dan-simulasi.md"
+    },
+    {
+      "id": "CLUSTER-inti",
+      "jenis": "cluster",
+      "judul": "Inti",
+      "status": "aktif",
+      "cluster": "inti",
+      "terkait": [],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": "docs/03-cluster/CLUSTER-inti.md"
+    },
+    {
+      "id": "CLUSTER-las-dan-fabrikasi",
+      "jenis": "cluster",
+      "judul": "Las dan fabrikasi",
+      "status": "draft",
+      "cluster": "las-dan-fabrikasi",
+      "terkait": [],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": "docs/03-cluster/CLUSTER-las-dan-fabrikasi.md"
+    },
+    {
+      "id": "CLUSTER-listrik-mesin",
+      "jenis": "cluster",
+      "judul": "Listrik mesin",
+      "status": "draft",
+      "cluster": "listrik-mesin",
+      "terkait": [],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": "docs/03-cluster/CLUSTER-listrik-mesin.md"
+    },
+    {
+      "id": "CLUSTER-manufaktur-dan-industri",
+      "jenis": "cluster",
+      "judul": "Manufaktur dan industri",
+      "status": "draft",
+      "cluster": "manufaktur-dan-industri",
+      "terkait": [],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": "docs/03-cluster/CLUSTER-manufaktur-dan-industri.md"
+    },
+    {
+      "id": "CLUSTER-mekanik-dan-desain",
+      "jenis": "cluster",
+      "judul": "Mekanik dan desain",
+      "status": "draft",
+      "cluster": "mekanik-dan-desain",
+      "terkait": [],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": "docs/03-cluster/CLUSTER-mekanik-dan-desain.md"
+    },
+    {
+      "id": "CLUSTER-mekatronika-dan-otomasi",
+      "jenis": "cluster",
+      "judul": "Mekatronika dan otomasi",
+      "status": "draft",
+      "cluster": "mekatronika-dan-otomasi",
+      "terkait": [],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": "docs/03-cluster/CLUSTER-mekatronika-dan-otomasi.md"
+    },
+    {
+      "id": "CLUSTER-struktur-dan-fisika-reka",
+      "jenis": "cluster",
+      "judul": "struktur dan fisika rekayasa",
+      "status": "aktif",
+      "cluster": "",
+      "terkait": [],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": "docs/03-cluster/CLUSTER-struktur-dan-fisika-reka.md"
+    },
+    {
+      "id": "D-001",
+      "jenis": "keputusan",
+      "judul": "Tumpukan alat CAD dan hitung",
+      "status": "aktif",
+      "cluster": "cad-dan-simulasi",
+      "terkait": [
+        "RISET-001",
+        "RISET-002",
+        "ARS-000"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": "docs/07-keputusan/D-001-tumpukan-alat-cad-dan-hi.md"
+    },
+    {
+      "id": "D-002",
+      "jenis": "keputusan",
+      "judul": "Tingkat kalibrasi pada status angka",
+      "status": "aktif",
+      "cluster": "inti",
+      "terkait": [
+        "RISET-003"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-14",
+      "path": "docs/07-keputusan/D-002-tingkat-kalibrasi-pada-s.md"
+    },
+    {
+      "id": "D-003",
+      "jenis": "keputusan",
+      "judul": "Rumah kode kalkulator",
+      "status": "aktif",
+      "cluster": "inti",
+      "terkait": [
+        "RISET-002",
+        "D-001"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-16",
+      "path": "docs/07-keputusan/D-003-rumah-kode-kalkulator.md"
+    },
+    {
+      "id": "D-004",
+      "jenis": "keputusan",
+      "judul": "FEA dan DEM dilewati dulu",
+      "status": "aktif",
+      "cluster": "cad-dan-simulasi",
+      "terkait": [
+        "RISET-002",
+        "D-001"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": "docs/07-keputusan/D-004-fea-dan-dem-dilewati-dul.md"
+    },
+    {
+      "id": "D-005",
+      "jenis": "keputusan",
+      "judul": "Tumpukan runtime dan bahasa",
+      "status": "aktif",
+      "cluster": "inti",
+      "terkait": [
+        "RISET-004",
+        "D-001",
+        "D-003"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": "docs/07-keputusan/D-005-tumpukan-runtime-dan-bah.md"
+    },
+    {
+      "id": "D-006",
+      "jenis": "keputusan",
+      "judul": "Evaluasi skill dengan hakim deterministik dan set tersembunyi",
+      "status": "aktif",
+      "cluster": "inti",
+      "terkait": [
+        "RISET-004",
+        "RISET-005",
+        "D-002"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": "docs/07-keputusan/D-006-evaluasi-skill-dengan-ha.md"
+    },
+    {
+      "id": "EPIC-001",
+      "jenis": "epic",
+      "judul": "Harness evaluasi skill",
+      "status": "aktif",
+      "cluster": "inti",
+      "terkait": [
+        "PRD-001",
+        "D-006"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": "docs/05-epic/EPIC-001-harness-evaluasi-skill/README.md"
+    },
+    {
+      "id": "EPIC-002",
+      "jenis": "epic",
+      "judul": "Spike banding jalur CAD",
+      "status": "aktif",
+      "cluster": "cad-dan-simulasi",
+      "terkait": [
+        "PRD-001",
+        "D-001"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": "docs/05-epic/EPIC-002-spike-banding-jalur-cad/README.md"
+    },
+    {
+      "id": "EPIC-003",
+      "jenis": "epic",
+      "judul": "Skill baru dari riset dan panen",
+      "status": "aktif",
+      "cluster": "inti",
+      "terkait": [
+        "PRD-001",
+        "RISET-004",
+        "RISET-005"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": "docs/05-epic/EPIC-003-skill-baru-dari-riset-da/README.md"
+    },
+    {
+      "id": "EPIC-004",
+      "jenis": "epic",
+      "judul": "Gambar kerja terbaca dan komponen mudah didapat",
+      "status": "aktif",
+      "cluster": "mekanik-dan-desain",
+      "terkait": [
+        "RISET-006"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": "docs/05-epic/EPIC-004-gambar-kerja-terbaca-dan/README.md"
+    },
+    {
+      "id": "FUNGSI-celah-tangan-pelindung-v",
+      "jenis": "fungsi",
+      "judul": "Celah tangan pelindung vs jarak aman",
+      "status": "draft",
+      "cluster": "kalkulator",
+      "terkait": [
+        "RISET-009",
+        "SKILL-fungsi-keselamatan-mesin"
+      ],
+      "dibuat": "2026-12-15",
+      "diubah": "2026-12-16",
+      "path": "docs/06-fungsi/FUNGSI-celah-tangan-pelindung-v.md"
+    },
+    {
+      "id": "FUNGSI-laju-umpan-manual-dan-ba",
+      "jenis": "fungsi",
+      "judul": "Laju umpan manual dan batas tangan",
+      "status": "aktif",
+      "cluster": "kalkulator",
+      "terkait": [
+        "SKILL-kapasitas-waktu-siklus",
+        "SKILL-status-angka-bertanda",
+        "SKILL-tingkat-simulasi-mesin",
+        "D-003"
+      ],
+      "dibuat": "2026-12-14",
+      "diubah": "2026-12-16",
+      "path": "docs/06-fungsi/FUNGSI-laju-umpan-manual-dan-ba.md"
+    },
+    {
+      "id": "FUNGSI-sisi-operator-kiri-kanan",
+      "jenis": "fungsi",
+      "judul": "Sisi operator: kiri kanan dari posisi orang",
+      "status": "aktif",
+      "cluster": "kalkulator",
+      "terkait": [
+        "RISET-009"
+      ],
+      "dibuat": "2026-12-14",
+      "diubah": "2026-12-14",
+      "path": "docs/06-fungsi/FUNGSI-sisi-operator-kiri-kanan.md"
+    },
+    {
+      "id": "FUNGSI-susunan-bagian-pada-as",
+      "jenis": "fungsi",
+      "judul": "Susunan bagian pada as",
+      "status": "draft",
+      "cluster": "kalkulator",
+      "terkait": [
+        "RISET-009"
+      ],
+      "dibuat": "2026-12-15",
+      "diubah": "2026-12-15",
+      "path": "docs/06-fungsi/FUNGSI-susunan-bagian-pada-as.md"
+    },
+    {
+      "id": "FUNGSI-uji-berdampak-gerbang-in",
+      "jenis": "fungsi",
+      "judul": "Uji berdampak: gerbang inkremental",
+      "status": "aktif",
+      "cluster": "evaluasi",
+      "terkait": [
+        "SKILL-uji-hanya-yang-terdampak",
+        "D-005",
+        "D-006",
+        "EPIC-001"
+      ],
+      "dibuat": "2026-12-14",
+      "diubah": "2026-12-14",
+      "path": "docs/06-fungsi/FUNGSI-uji-berdampak-gerbang-in.md"
+    },
+    {
+      "id": "NORTH-STAR",
+      "jenis": "north-star",
+      "judul": "MiganMecan",
+      "status": "draft",
+      "cluster": "inti",
+      "terkait": [],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-14",
+      "path": "docs/00-NORTH-STAR.md"
+    },
+    {
+      "id": "PRD-001",
+      "jenis": "prd",
+      "judul": "MiganMecan pustaka skill harness dan runtime",
+      "status": "aktif",
+      "cluster": "inti",
+      "terkait": [
+        "ARS-001",
+        "ARS-002",
+        "D-005",
+        "D-006"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": "docs/04-prd/PRD-001-miganmecan-pustaka-skill.md"
+    },
+    {
+      "id": "RISET-001",
+      "jenis": "riset",
+      "judul": "Pembanding luar alat dan skill desain mesin",
+      "status": "aktif",
+      "cluster": "inti",
+      "terkait": [
+        "NORTH-STAR",
+        "ARS-000"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": "docs/01-riset/RISET-001-pembanding-luar-alat-dan/README.md"
+    },
+    {
+      "id": "RISET-002",
+      "jenis": "riset",
+      "judul": "Inventaris metode fisika dan matematika untuk desain mesin",
+      "status": "aktif",
+      "cluster": "inti",
+      "terkait": [
+        "RISET-001",
+        "ARS-000",
+        "D-001",
+        "D-003"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-16",
+      "path": "docs/01-riset/RISET-002-inventaris-fisika-dan-ma/README.md"
+    },
+    {
+      "id": "RISET-003",
+      "jenis": "riset",
+      "judul": "Pola kerja dari paket handoff konsep mesin",
+      "status": "aktif",
+      "cluster": "inti",
+      "terkait": [
+        "NORTH-STAR",
+        "ARS-000",
+        "RISET-001"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": "docs/01-riset/RISET-003-pola-kerja-dari-paket-ha/README.md"
+    },
+    {
+      "id": "RISET-004",
+      "jenis": "riset",
+      "judul": "Riset luar desain mesin agentik dan evaluasi",
+      "status": "aktif",
+      "cluster": "inti",
+      "terkait": [
+        "RISET-001",
+        "RISET-002",
+        "D-001",
+        "D-004"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-14",
+      "path": "docs/01-riset/RISET-004-riset-luar-desain-mesin/README.md"
+    },
+    {
+      "id": "RISET-005",
+      "jenis": "riset",
+      "judul": "Menilai sumber publik untuk topik desain mesin",
+      "status": "aktif",
+      "cluster": "inti",
+      "terkait": [
+        "RISET-004"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-16",
+      "path": "docs/01-riset/RISET-005-panen-konten-rekayasa-te/README.md"
+    },
+    {
+      "id": "RISET-006",
+      "jenis": "riset",
+      "judul": "Pemeriksaan keterbacaan gambar kerja dan ketersediaan komponen",
+      "status": "aktif",
+      "cluster": "mekanik-dan-desain",
+      "terkait": [
+        "SKILL-gambar-kerja-terukur",
+        "SKILL-dfm-bom-dan-biaya"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-16",
+      "path": "docs/01-riset/RISET-006-pelajaran-paket-gambar-k/README.md"
+    },
+    {
+      "id": "RISET-007",
+      "jenis": "riset",
+      "judul": "Umpan balik pemakaian pertama",
+      "status": "aktif",
+      "cluster": "inti",
+      "terkait": [
+        "RISET-006",
+        "EPIC-004",
+        "D-003"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-14",
+      "path": "docs/01-riset/RISET-007-umpan-balik-pemakaian-pe/README.md"
+    },
+    {
+      "id": "RISET-008",
+      "jenis": "riset",
+      "judul": "Metode pemeriksaan rig dan simulasi mesin",
+      "status": "aktif",
+      "cluster": "inti",
+      "terkait": [
+        "RISET-006",
+        "RISET-007"
+      ],
+      "dibuat": "2026-12-14",
+      "diubah": "2026-12-16",
+      "path": "docs/01-riset/RISET-008-pelajaran-iterasi-rig-da/README.md"
+    },
+    {
+      "id": "RISET-009",
+      "jenis": "riset",
+      "judul": "Metode verifikasi model, umpan, dan dokumen teknik",
+      "status": "draft",
+      "cluster": "evaluasi",
+      "terkait": [
+        "RISET-007",
+        "RISET-008",
+        "FUNGSI-laju-umpan-manual-dan-ba",
+        "FUNGSI-uji-berdampak-gerbang-in"
+      ],
+      "dibuat": "2026-12-14",
+      "diubah": "2026-12-16",
+      "path": "docs/01-riset/RISET-009-verifikasi-model-dan-dokumen/README.md"
+    },
+    {
+      "name": "alur-desain-mesin",
+      "description": "Pakai di awal proyek mesin pabrik baru atau saat memimpin tim lima peran; urutan fase dari kebutuhan sampai paket fabrikasi, siapa mengerjakan apa, dan gerbang antar fase.",
+      "id": "SKILL-alur-desain-mesin",
+      "jenis": "skill",
+      "judul": "Alur desain mesin pabrik",
+      "status": "draft",
+      "cluster": "inti",
+      "terkait": [
+        "ARS-000",
+        "RISET-001"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-14",
+      "path": ".agents/skills/alur-desain-mesin/SKILL.md"
+    },
+    {
+      "name": "cad-dari-parameter",
+      "description": "Pakai untuk membuat model 3D dan assembly mesin dari parameters.json lewat kode (build123d atau CadQuery ke STEP, SketchUp Ruby ke SKP, ekspor GLB dan DXF) beserta cek interferensi dan celah servis, tanpa angka desain di skrip.",
+      "id": "SKILL-cad-dari-parameter",
+      "jenis": "skill",
+      "judul": "CAD dari parameter",
+      "status": "draft",
+      "cluster": "cad-dan-simulasi",
+      "terkait": [
+        "RISET-001",
+        "RISET-002"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": ".agents/skills/cad-dari-parameter/SKILL.md"
+    },
+    {
+      "name": "cek-geometri-vs-hitung",
+      "description": "Use after any CAD-as-code or STEP export step: compare the model's measured volume, mass, bounding box and solid count with hand calculation before trusting the geometry, because valid B-rep and successful scripts can still be wrong.",
+      "id": "SKILL-cek-geometri-vs-hitung",
+      "jenis": "skill",
+      "judul": "Cek geometri terhadap hitungan",
+      "status": "draft",
+      "cluster": "cad-dan-simulasi",
+      "terkait": [
+        "RISET-004",
+        "EPIC-002",
+        "RISET-008"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-14",
+      "path": ".agents/skills/cek-geometri-vs-hitung/SKILL.md"
+    },
+    {
+      "name": "desain-sambungan-las",
+      "description": "Pakai untuk merancang sambungan las rangka dan part mesin; jenis sambungan, ukuran las dari gaya, simbol ISO 2553 atau AWS A2.4, proses dan kawat pengisi, urutan las, kendali distorsi, dan tingkat mutu inspeksi ISO 5817.",
+      "id": "SKILL-desain-sambungan-las",
+      "jenis": "skill",
+      "judul": "Desain sambungan las",
+      "status": "draft",
+      "cluster": "las-dan-fabrikasi",
+      "terkait": [
+        "RISET-001"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": ".agents/skills/desain-sambungan-las/SKILL.md"
+    },
+    {
+      "name": "dfm-bom-dan-biaya",
+      "description": "Pakai untuk memeriksa desain dari sisi bengkel (DFM dan DFA), menyusun BOM bertingkat dan cut list dari model, rute proses, serta estimasi biaya dan waktu fabrikasi dengan harga bertanda status.",
+      "id": "SKILL-dfm-bom-dan-biaya",
+      "jenis": "skill",
+      "judul": "DFM, BOM, dan biaya",
+      "status": "draft",
+      "cluster": "manufaktur-dan-industri",
+      "terkait": [
+        "RISET-001"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": ".agents/skills/dfm-bom-dan-biaya/SKILL.md"
+    },
+    {
+      "name": "fungsi-keselamatan-mesin",
+      "description": "Pakai untuk penilaian risiko mesin (ISO 12100) dan menurunkan fungsi keselamatan dengan PLr (ISO 13849-1), pelindung dan jarak aman (ISO 13857), henti darurat, dan isolasi energi; hasilnya draf untuk ditinjau orang kompeten.",
+      "id": "SKILL-fungsi-keselamatan-mesin",
+      "jenis": "skill",
+      "judul": "Fungsi keselamatan mesin",
+      "status": "draft",
+      "cluster": "mekatronika-dan-otomasi",
+      "terkait": [
+        "RISET-001",
+        "RISET-008"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-16",
+      "path": ".agents/skills/fungsi-keselamatan-mesin/SKILL.md"
+    },
+    {
+      "name": "gambar-kerja-terukur",
+      "description": "Pakai saat menyusun atau memeriksa gambar kerja mesin; dimensi tertelusur ke parameter, toleransi umum dan suaian, simbol las, kolom judul, revisi, BOM, dan daftar wajib sebelum gambar boleh dikirim ke bengkel.",
+      "id": "SKILL-gambar-kerja-terukur",
+      "jenis": "skill",
+      "judul": "Gambar kerja terukur",
+      "status": "draft",
+      "cluster": "mekanik-dan-desain",
+      "terkait": [
+        "RISET-001",
+        "RISET-003",
+        "RISET-008"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-14",
+      "path": ".agents/skills/gambar-kerja-terukur/SKILL.md"
+    },
+    {
+      "name": "gerbang-model-beku",
+      "description": "Pakai sebelum agen paralel membangun gambar, render, simulator, atau deck dari model 3D yang masih berubah; membekukan spek dan model lewat satu gerbang (pemilik final, model = daftar part, nol tabrakan, kriteria simulasi terdaftar lulus, butir terbuka diputuskan) agar tiap revisi tidak memaksa semua turunan dibuat ulang.",
+      "id": "SKILL-gerbang-model-beku",
+      "jenis": "skill",
+      "judul": "Gerbang model beku",
+      "status": "draft",
+      "cluster": "cad-dan-simulasi",
+      "terkait": [
+        "RISET-008",
+        "RISET-006",
+        "SKILL-tingkat-simulasi-mesin"
+      ],
+      "dibuat": "2026-12-14",
+      "diubah": "2026-12-14",
+      "path": ".agents/skills/gerbang-model-beku/SKILL.md"
+    },
+    {
+      "name": "gerbang-naik-skala",
+      "description": "Pakai saat menentukan apakah desain atau mesin boleh naik ke tahap berikut (review, uji bangku, satu lajur, FAT, uji tahan, uji hilir, rilis) dengan vonis LULUS, GAGAL, atau BELUM DIUJI dari bukti, bukan dari laporan.",
+      "id": "SKILL-gerbang-naik-skala",
+      "jenis": "skill",
+      "judul": "Gerbang naik skala",
+      "status": "draft",
+      "cluster": "inti",
+      "terkait": [
+        "RISET-003"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": ".agents/skills/gerbang-naik-skala/SKILL.md"
+    },
+    {
+      "name": "higiene-mesin-pangan",
+      "description": "Pakai untuk mesin yang menyentuh produk pangan; pembagian zona (pangan, percikan, non-pangan), material kontak pangan, desain tanpa celah dan ruang mati, las dan permukaan yang bisa dibersihkan, dan akses cuci (EN 1672-2, EN ISO 14159, EHEDG).",
+      "id": "SKILL-higiene-mesin-pangan",
+      "jenis": "skill",
+      "judul": "Higiene mesin pangan",
+      "status": "draft",
+      "cluster": "las-dan-fabrikasi",
+      "terkait": [
+        "RISET-001"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": ".agents/skills/higiene-mesin-pangan/SKILL.md"
+    },
+    {
+      "name": "hitung-motor-dan-panel",
+      "description": "Pakai untuk memilih motor, gearmotor, dan VFD serta menyusun daftar beban, arus, kabel, susut tegangan, pengaman, dan diagram satu garis panel mesin (IEC 60204-1, PUIL 2020 atau SNI 0225:2020).",
+      "id": "SKILL-hitung-motor-dan-panel",
+      "jenis": "skill",
+      "judul": "Hitung motor dan panel",
+      "status": "draft",
+      "cluster": "listrik-mesin",
+      "terkait": [
+        "RISET-001",
+        "RISET-008"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-14",
+      "path": ".agents/skills/hitung-motor-dan-panel/SKILL.md"
+    },
+    {
+      "name": "hitung-rangka-dan-poros",
+      "description": "Pakai untuk hitungan screening rangka baja, balok, kolom, poros, dan bantalan mesin (beban, momen, lendutan, tekuk, diameter poros, umur bantalan) dengan hitungan kalkulator yang dicek silang ke hitungan tangan bersumber.",
+      "id": "SKILL-hitung-rangka-dan-poros",
+      "jenis": "skill",
+      "judul": "Hitung rangka dan poros",
+      "status": "draft",
+      "cluster": "mekanik-dan-desain",
+      "terkait": [
+        "RISET-001"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": ".agents/skills/hitung-rangka-dan-poros/SKILL.md"
+    },
+    {
+      "name": "kapasitas-waktu-siklus",
+      "description": "Pakai untuk menghitung kapasitas mesin dan lini (waktu siklus per tahap, hambatan, hukum Little, OEE, jam kerja, kebutuhan mesin dan operator) dengan asumsi bertanda.",
+      "id": "SKILL-kapasitas-waktu-siklus",
+      "jenis": "skill",
+      "judul": "Kapasitas dan waktu siklus",
+      "status": "draft",
+      "cluster": "manufaktur-dan-industri",
+      "terkait": [
+        "RISET-003"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": ".agents/skills/kapasitas-waktu-siklus/SKILL.md"
+    },
+    {
+      "name": "komponen-mudah-didapat",
+      "description": "Pakai saat memilih komponen beli dan sebelum BOM/RAB dikirim, supaya tiap barang punya spesifikasi yang bisa dicari, minimal dua sumber, harga bertanggal, dan kelas ketersediaan A/B/C yang dihitung.",
+      "id": "SKILL-komponen-mudah-didapat",
+      "jenis": "skill",
+      "judul": "komponen-mudah-didapat",
+      "status": "draft",
+      "cluster": "manufaktur-dan-industri",
+      "terkait": [
+        "RISET-006",
+        "SKILL-dfm-bom-dan-biaya",
+        "RISET-008"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-14",
+      "path": ".agents/skills/komponen-mudah-didapat/SKILL.md"
+    },
+    {
+      "name": "lisensi-sebelum-bundel",
+      "description": "Use before adding any third-party library, dataset, table or code snippet to MiganMecan (MIT): read the actual license file, check redistribution and network-use limits, and decide bundle, call as separate process, or write our own.",
+      "id": "SKILL-lisensi-sebelum-bundel",
+      "jenis": "skill",
+      "judul": "Cek lisensi sebelum membundel",
+      "status": "draft",
+      "cluster": "inti",
+      "terkait": [
+        "RISET-004",
+        "RISET-005"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": ".agents/skills/lisensi-sebelum-bundel/SKILL.md"
+    },
+    {
+      "name": "paket-gambar-dua-lapis",
+      "description": "Pakai saat gambar mesin harus dibaca dua pembaca berbeda: lembar profesional (drafter, pemeriksa, bubut) dan panduan rakit bergaya deck untuk tukang las bukan spesialis; dua dokumen dari satu sumber spek beku, dengan uji baca persona dan aturan potong tepi.",
+      "id": "SKILL-paket-gambar-dua-lapis",
+      "jenis": "skill",
+      "judul": "Paket gambar dua lapis",
+      "status": "draft",
+      "cluster": "manufaktur-dan-industri",
+      "terkait": [
+        "RISET-008",
+        "RISET-006",
+        "SKILL-gambar-kerja-terukur",
+        "SKILL-gerbang-model-beku"
+      ],
+      "dibuat": "2026-12-14",
+      "diubah": "2026-12-16",
+      "path": ".agents/skills/paket-gambar-dua-lapis/SKILL.md"
+    },
+    {
+      "name": "parameter-satu-sumber",
+      "description": "Pakai saat proyek mesin punya lebih dari satu alat (hitung, CAD, simulasi, playground, dokumen) yang memakai angka sama; satu parameters.json aktif, artefak turunan membaca atau diekspor darinya, tidak ada angka desain ditulis langsung.",
+      "id": "SKILL-parameter-satu-sumber",
+      "jenis": "skill",
+      "judul": "Parameter satu sumber",
+      "status": "draft",
+      "cluster": "inti",
+      "terkait": [
+        "RISET-003"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": ".agents/skills/parameter-satu-sumber/SKILL.md"
+    },
+    {
+      "name": "rancang-conveyor-ulir",
+      "description": "Pakai untuk merancang atau memeriksa screw conveyor, baik bahan curah (kapasitas volumetrik, fraksi isi, daya) maupun butir diskret yang menggelinding di screw (kecepatan maju, waktu tinggal, laju butir, rpm).",
+      "id": "SKILL-rancang-conveyor-ulir",
+      "jenis": "skill",
+      "judul": "Rancang conveyor ulir",
+      "status": "draft",
+      "cluster": "mekanik-dan-desain",
+      "terkait": [
+        "RISET-001",
+        "RISET-003",
+        "RISET-008"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-14",
+      "path": ".agents/skills/rancang-conveyor-ulir/SKILL.md"
+    },
+    {
+      "name": "serah-terima-terstruktur",
+      "description": "Use when one MiganMecan role hands work to another (mechanical → electrical, design → welding, etc.): fill a structured SERAH_TERIMA object with tagged values, artefacts, open questions and risks instead of a prose summary.",
+      "id": "SKILL-serah-terima-terstruktur",
+      "jenis": "skill",
+      "judul": "Serah terima terstruktur antarperan",
+      "status": "draft",
+      "cluster": "inti",
+      "terkait": [
+        "ARS-002",
+        "RISET-004"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": ".agents/skills/serah-terima-terstruktur/SKILL.md"
+    },
+    {
+      "name": "soal-emas-dan-metamorfik",
+      "description": "Use when writing or reviewing an evaluation problem for a MiganMecan skill or role: hand-calculated key, tolerance, allowed evidence status, metamorphic relations, and answer mutants the grader must reject (D-006).",
+      "id": "SKILL-soal-emas-dan-metamorfik",
+      "jenis": "skill",
+      "judul": "Soal emas dan cek metamorfik",
+      "status": "draft",
+      "cluster": "inti",
+      "terkait": [
+        "D-006",
+        "EPIC-001"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-14",
+      "path": ".agents/skills/soal-emas-dan-metamorfik/SKILL.md"
+    },
+    {
+      "name": "status-angka-bertanda",
+      "description": "Pakai setiap kali menulis, menyalin, atau menghitung angka desain mesin; tiap angka wajib bersatuan, berstatus (target, asumsi, hitung, kalibrasi, ukur) dan bersumber, dan status hasil hitung mengikuti masukan terlemah.",
+      "id": "SKILL-status-angka-bertanda",
+      "jenis": "skill",
+      "judul": "Status angka bertanda",
+      "status": "draft",
+      "cluster": "inti",
+      "terkait": [
+        "RISET-003"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-14",
+      "path": ".agents/skills/status-angka-bertanda/SKILL.md"
+    },
+    {
+      "name": "tingkat-simulasi-mesin",
+      "description": "Pakai saat merencanakan atau melaporkan simulasi mesin; memilih tingkat yang tepat (animasi kinematik, screening analitis, fisika benda tegar atau DEM, model terkalibrasi, uji fisik) dan mencegah tingkat rendah diklaim sebagai bukti tingkat tinggi.",
+      "id": "SKILL-tingkat-simulasi-mesin",
+      "jenis": "skill",
+      "judul": "Tingkat simulasi mesin",
+      "status": "draft",
+      "cluster": "cad-dan-simulasi",
+      "terkait": [
+        "RISET-001",
+        "RISET-003",
+        "RISET-008"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-14",
+      "path": ".agents/skills/tingkat-simulasi-mesin/SKILL.md"
+    },
+    {
+      "name": "uji-hanya-yang-terdampak",
+      "description": "Pakai setelah perubahan kecil pada parameter, kode, atau dokumen agar hanya gerbang pemeriksaan yang terdampak yang dijalankan ulang.",
+      "id": "SKILL-uji-hanya-yang-terdampak",
+      "jenis": "skill",
+      "judul": "uji-hanya-yang-terdampak",
+      "status": "aktif",
+      "cluster": "evaluasi",
+      "terkait": [
+        "FUNGSI-uji-berdampak-gerbang-in",
+        "SKILL-gerbang-model-beku",
+        "SKILL-soal-emas-dan-metamorfik",
+        "D-006"
+      ],
+      "dibuat": "2026-12-14",
+      "diubah": "2026-12-14",
+      "path": ".agents/skills/uji-hanya-yang-terdampak/SKILL.md"
+    },
+    {
+      "name": "urutan-kontrol-dan-io",
+      "description": "Pakai untuk menyusun urutan proses, mode operasi (manual, semi, otomatis, perawatan), state machine, dan daftar I/O mesin sebelum memilih PLC atau menulis program IEC 61131-3.",
+      "id": "SKILL-urutan-kontrol-dan-io",
+      "jenis": "skill",
+      "judul": "Urutan kontrol dan I/O",
+      "status": "draft",
+      "cluster": "mekatronika-dan-otomasi",
+      "terkait": [
+        "RISET-001"
+      ],
+      "dibuat": "2026-12-13",
+      "diubah": "2026-12-13",
+      "path": ".agents/skills/urutan-kontrol-dan-io/SKILL.md"
+    }
+  ]
+}

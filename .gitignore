@@ -1,0 +1,24 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.secret*
+secrets.json
+*.pem
+*.key
+.DS_Store
+
+# Public repo: working notes and the owner's own agent rules stay local (second copy in the owner's private archive).
+/AGENTS.local.md
+/docs/09-log/HANDOFF.md
+/docs/09-log/LIVING_LOG.md
+config/terlarang.local.txt
+
+# Python bytecode (holds local absolute paths)
+__pycache__/
+*.py[cod]
+
+# Build output
+build/
+dist/
+*.egg-info/
