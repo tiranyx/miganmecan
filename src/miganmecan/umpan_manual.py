@@ -175,3 +175,29 @@ def butir_per_detik_per_orang(
     n_orang = _pos_int(orang, "orang")
     massa = _pos_float(massa_butir_kg, "massa_butir_kg")
     return laju / massa / 3600.0 / n_orang
+
+
+def _main() -> None:
+    import argparse
+    import json
+
+    parser = argparse.ArgumentParser(description="Batas atas laju umpan manual (kg/jam).")
+    parser.add_argument("--json", action="store_true", required=True, help="Cetak ringkasan JSON")
+    parser.add_argument("--selang-dudukan-s", type=float, required=True)
+    parser.add_argument("--jalur", type=int, required=True)
+    parser.add_argument("--massa-butir-kg", type=float, required=True)
+    parser.add_argument("--siklus-tangan-s", type=float, required=True)
+    parser.add_argument("--tangan", type=int, required=True)
+    parser.add_argument("--kelonggaran-lelah", type=float, default=0.0)
+    parser.add_argument("--tambahan-jangkauan-s", type=float, default=0.0)
+    args = vars(parser.parse_args())
+    del args["json"]
+    try:
+        result = laju_batas_kg_per_jam(**args)
+        print(json.dumps(result, allow_nan=False))
+    except ValueError as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    _main()
