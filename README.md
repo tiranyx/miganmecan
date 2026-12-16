@@ -18,7 +18,7 @@ python -m pip install .
 
 ### Run the tests
 
-Run both commands from the repository root. The unit suite contains 396 tests. The evaluator checks 18 public cases.
+Run both commands from the repository root. The unit suite contains 398 tests. The evaluator checks 18 public cases.
 
 ```sh
 python -B -m unittest discover -s tests/unit -p "test_*.py" -v
@@ -44,6 +44,19 @@ Each tuple contains the module in mm, tooth count, and centre-distance slack in 
 needs a check of assembly clearance. For guard reach distances, the caller supplies the applicable table and
 its source. [ISO 13857:2019](https://www.iso.org/standard/69569.html),
 [guard opening calculator](docs/06-fungsi/FUNGSI-celah-tangan-pelindung-v.md).
+
+### Manual feed as JSON
+
+This **SINTETIS** example uses the hand calculation in `tests/unit/test_umpan_manual.py`.
+One lane would receive a holder every 0.75 s. With three lanes and 0.4 kg per item,
+the machine limit is 5760 kg/h. Two hands with a 1.25 s cycle, 0.25 s extra reach time
+and a 20% fatigue allowance limit the estimate to 1600 kg/h.
+
+```bash
+python -m miganmecan.umpan_manual --json --selang-dudukan-s 0.75 --jalur 3 \
+  --massa-butir-kg 0.4 --siklus-tangan-s 1.25 --tangan 2 \
+  --kelonggaran-lelah 0.2 --tambahan-jangkauan-s 0.25
+```
 
 ### Modules
 
@@ -77,7 +90,7 @@ python -m pip install .
 
 ### Menjalankan tes
 
-Jalankan dari folder utama repo. Suite unit berisi 396 tes dan evaluasi memeriksa 18 soal publik.
+Jalankan dari folder utama repo. Suite unit berisi 398 tes dan evaluasi memeriksa 18 soal publik.
 
 ```sh
 python -B -m unittest discover -s tests/unit -p "test_*.py" -v
@@ -91,6 +104,9 @@ yang diisi pengguna lewat `modul_mm` dalam mm. Contoh memakai angka **SINTETIS**
 pakai katalog pembuat atau edisi standar yang berlisensi. Tiap hasil memberi modul, jumlah gigi,
 dan kelonggaran jarak sumbu. Periksa kebutuhan celah rakit saat hasil kelonggaran nol.
 [ISO 54:1996](https://www.iso.org/standard/22644.html), [DIN 780-1](https://www.dinmedia.de/de/norm/din-780-1/710428).
+
+[Contoh JSON umpan manual](#manual-feed-as-json) memakai data **SINTETIS** dari uji unit.
+Batas laju tangan 1600 kg/jam lebih rendah daripada kapasitas mesin 5760 kg/jam.
 
 ### Peta modul
 

@@ -16,7 +16,9 @@ SINTETIS: all inputs are invented for the tests. Expected values are hand calcul
 These are UPPER BOUNDS (no hand-time variance, no missed holders). A discrete-event
 simulation with variance gives lower real rates; the module must say so in its docstring.
 """
+import json
 import os
+import subprocess
 import sys
 import unittest
 
@@ -25,6 +27,38 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 from miganmecan import umpan_manual as um  # noqa: E402
 
 REL = 1e-6
+
+
+class TestJsonCli(unittest.TestCase):
+    def run_cli(self, *args):
+        return subprocess.run(
+            [sys.executable, "-B", "-m", "miganmecan.umpan_manual", "--json", *args],
+            cwd=os.path.dirname(os.path.dirname(um.__file__)), capture_output=True, text=True,
+        )
+
+    def test_hand_limit(self):
+        # SINTETIS: the 5760 kg/h machine and 1600 kg/h hand calculation above.
+        result = self.run_cli(
+            "--selang-dudukan-s", "0.75", "--jalur", "3", "--massa-butir-kg", "0.4",
+            "--siklus-tangan-s", "1.25", "--tangan", "2", "--kelonggaran-lelah", "0.2",
+            "--tambahan-jangkauan-s", "0.25",
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        data = json.loads(result.stdout)
+        self.assertEqual(data["dibatasi"], "tangan")
+        self.assertAlmostEqual(data["kg_per_jam"], 1600)
+        self.assertAlmostEqual(data["laju_tangan_kg_per_jam"], 1600)
+        self.assertAlmostEqual(data["kapasitas_mesin_kg_per_jam"], 5760)
+
+    def test_invalid_interval(self):
+        # SINTETIS: zero seconds between holders is invalid.
+        result = self.run_cli(
+            "--selang-dudukan-s", "0", "--jalur", "3", "--massa-butir-kg", "0.4",
+            "--siklus-tangan-s", "1.25", "--tangan", "2",
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("selang_dudukan_s", result.stderr)
+        self.assertEqual(result.stdout, "")
 
 
 class TestKapasitasMesin(unittest.TestCase):

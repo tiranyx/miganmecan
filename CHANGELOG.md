@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added `python -m miganmecan.umpan_manual --json` to report both feed limits and the limiting factor.
+
 - Generalized research notes, replaced example data with synthetic fixtures, and added
   contribution instructions in English and Indonesian for the MIT release.
 - `transmisi.pilih_pasangan_sama` now takes the caller's module series in `modul_mm`.
