@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added a [hand-cycle measurement log](docs/08-ops/LOG-SIKLUS-TANGAN.md) for stopwatch and browser sessions.
+
 - Generalized research notes, replaced example data with synthetic fixtures, and added
   contribution instructions in English and Indonesian for the MIT release.
 - `transmisi.pilih_pasangan_sama` now takes the caller's module series in `modul_mm`.
