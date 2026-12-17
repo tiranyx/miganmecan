@@ -6,7 +6,7 @@ status: aktif
 cluster: evaluasi
 terkait: [SKILL-uji-hanya-yang-terdampak, D-005, D-006, EPIC-001]
 dibuat: 2026-12-14
-diubah: 2026-12-14
+diubah: 2026-12-17
 ---
 
 # Fungsi — Uji berdampak: gerbang inkremental
@@ -22,7 +22,7 @@ Menjalankan ulang hanya gerbang pemeriksaan yang terdampak perubahan masukan, pe
 - `cache_path` (`str` atau `Path`): lokasi berkas cache JSON. Pada CLI, bawaannya `<akar>/.uji_berdampak/cache.json`.
 - `paksa` (`bool`, bawaan `False`): bila `True`, semua gerbang dijalankan ulang walau masukan sama.
 - `pelaksana` (opsional): fungsi `(perintah, cwd) -> int` pengganti `subprocess.run` untuk pengujian.
-- Opsi CLI `python -m miganmecan.uji_berdampak <registri.json>`: `--akar DIR`, `--cache PATH`, `--paksa`, `--rencana`.
+- Opsi CLI `python -m miganmecan.uji_berdampak <registri.json>`: `--akar DIR`, `--cache PATH`, `--paksa`, `--rencana`, `--rinci` (hanya bersama `--rencana`).
 
 ## Output
 
@@ -35,7 +35,7 @@ Menjalankan ulang hanya gerbang pemeriksaan yang terdampak perubahan masukan, pe
   Prioritas alasan: `baru` > `gagal_sebelumnya` > `masukan_berubah` > `perintah_berubah` > `hulu_dijalankan` > `sama`.
 - `jalankan(daftar, akar, cache_path, paksa=False, pelaksana=None)` -> `list[dict]` dengan kunci `id`, `dijalankan`, `alasan`, `rc`, dan `sidik`.
   Gerbang yang dilewati karena `sama` mengembalikan `rc` dari cache.
-  Cache disimpan secara atomik (tulis berkas sementara lalu `os.replace`) setelah tiap gerbang selesai dengan format `{sidik, perintah, rc, waktu}` berzona UTC ISO.
+  Cache disimpan secara atomik (tulis berkas sementara lalu `os.replace`) setelah tiap gerbang selesai dengan format `{sidik, perintah, rc, waktu, sidik_berkas}` berzona UTC ISO.
 - `main(argv=None)` -> `int`.
   Mencetak tabel ringkas (`id`, status jalan, alasan, `rc`).
   Mengembalikan `0` hanya bila tidak ada gerbang yang gagal (`rc != 0`) dan tidak ada gerbang yang dilewati karena `hulu_gagal`.
@@ -94,3 +94,12 @@ python -m miganmecan.uji_berdampak gerbang.json --akar .
 ```
 
 Jika hanya `a.txt` berubah, gerbang `A` dan `B` dijalankan ulang sedangkan gerbang `C` memakai hasil cache (`sama`).
+
+### Rincian perubahan masukan (SINTETIS)
+
+`python -m miganmecan.uji_berdampak gerbang.json --akar . --rencana --rinci`
+menampilkan jalur relatif berkas yang berubah, baru, atau hilang untuk gerbang
+beralasan `masukan_berubah`. Cache lama tanpa `sidik_berkas` tetap terbaca;
+rincian belum tersedia sampai gerbang dijalankan kembali. Rencana tidak
+menjalankan perintah atau mengubah cache. Sidik gabungan dan penulisan atomik
+tetap dipertahankan.
