@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `uji_berdampak --rencana --rinci` reports changed, added and removed input paths;
+  older caches remain readable and detailed plans never write the cache.
+
 - Generalized research notes, replaced example data with synthetic fixtures, and added
   contribution instructions in English and Indonesian for the MIT release.
 - `transmisi.pilih_pasangan_sama` now takes the caller's module series in `modul_mm`.
