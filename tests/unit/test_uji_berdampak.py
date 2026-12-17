@@ -9,12 +9,14 @@ Each gate declares its input files (globs) and the gates it depends on. A gate r
   - a gate it depends on runs in this round.
 Otherwise the cached result is reused. Written BEFORE the module exists (red first).
 """
+import io
 import json
 import os
 import shutil
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
@@ -211,6 +213,49 @@ class TestCli(Dasar):
         d["gerbang"] = d["gerbang"][:1]
         path.write_text(json.dumps(d), encoding="utf-8")
         self.assertEqual(ub.main([str(path), "--akar", str(self.akar), "--cache", str(self.cache)]), 0)
+
+
+class TestRincianMasukan(Dasar):
+    def test_rencana_rinci_menyebut_berkas_berubah_baru_dan_hilang(self):
+        # SINTETIS: three independent file changes, no real project data.
+        folder = self.akar / "c" / "d"
+        (folder / "gone.txt").write_text("old", encoding="utf-8")
+        self.jalan()
+        (folder / "x.txt").write_text("changed", encoding="utf-8")
+        (folder / "gone.txt").unlink()
+        (folder / "new.txt").write_text("new", encoding="utf-8")
+        saved = self.cache.read_bytes()
+        rows = {row["id"]: row for row in ub.rencana(
+            self.daftar, self.akar, ub.muat_cache(self.cache), rinci=True
+        )}
+        self.assertEqual(rows["C"]["alasan"], "masukan_berubah")
+        self.assertEqual(rows["C"]["berkas_berubah"], ["c/d/gone.txt", "c/d/new.txt", "c/d/x.txt"])
+        self.assertNotIn("berkas_berubah", rows["A"])
+        self.assertEqual(self.cache.read_bytes(), saved)
+
+    def test_cache_lama_tetap_mendukung_rencana(self):
+        self.jalan()
+        old = ub.muat_cache(self.cache)
+        for entry in old.values():
+            entry.pop("sidik_berkas", None)
+        (self.akar / "a.txt").write_text("changed", encoding="utf-8")
+        rows = {row["id"]: row for row in ub.rencana(self.daftar, self.akar, old, rinci=True)}
+        self.assertEqual(rows["A"]["alasan"], "masukan_berubah")
+        self.assertIsNone(rows["A"]["berkas_berubah"])
+
+    def test_cli_rinci_mencetak_berkas_tanpa_menjalankan(self):
+        self.jalan()
+        registri = self.akar / "registry.json"
+        registri.write_text(json.dumps(self.daftar), encoding="utf-8")
+        (self.akar / "a.txt").write_text("changed", encoding="utf-8")
+        saved = self.cache.read_bytes()
+        output = io.StringIO()
+        with redirect_stdout(output):
+            rc = ub.main([str(registri), "--akar", str(self.akar), "--cache",
+                          str(self.cache), "--rencana", "--rinci"])
+        self.assertEqual(rc, 0)
+        self.assertIn("a.txt", output.getvalue())
+        self.assertEqual(self.cache.read_bytes(), saved)
 
 
 if __name__ == "__main__":
