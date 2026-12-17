@@ -45,8 +45,16 @@ def sidik_masukan(akar: str | os.PathLike[str], pola: Sequence[str]) -> str:
     path and byte SHA-256. Any glob that matches no files contributes a marker
     line ``KOSONG:<glob>`` so missing patterns still affect the digest.
     """
+    return _sidik_dan_berkas(akar, pola)[0]
+
+
+def _sidik_dan_berkas(
+    akar: str | os.PathLike[str], pola: Sequence[str]
+) -> tuple[str, dict[str, str]]:
+    """Collect the aggregate digest and individual file hashes in one scan."""
     root = Path(akar)
     baris: set[str] = set()
+    sidik_berkas: dict[str, str] = {}
     for glob_pola in pola:
         cocok = [p for p in root.glob(glob_pola) if p.is_file()]
         if not cocok:
@@ -54,9 +62,11 @@ def sidik_masukan(akar: str | os.PathLike[str], pola: Sequence[str]) -> str:
             continue
         for berkas in cocok:
             rel = berkas.relative_to(root).as_posix()
-            baris.add(f"{rel}:{_sha256_berkas(berkas)}")
+            if rel not in sidik_berkas:
+                sidik_berkas[rel] = _sha256_berkas(berkas)
+            baris.add(f"{rel}:{sidik_berkas[rel]}")
     gabungan = "\n".join(sorted(baris)).encode("utf-8")
-    return hashlib.sha256(gabungan).hexdigest()
+    return hashlib.sha256(gabungan).hexdigest(), sidik_berkas
 
 
 def urutan(daftar: dict[str, Any]) -> list[str]:
@@ -173,6 +183,8 @@ def rencana(
     daftar: dict[str, Any],
     akar: str | os.PathLike[str],
     cache: dict[str, Any] | None,
+    *,
+    rinci: bool = False,
 ) -> list[dict[str, Any]]:
     """Build an execution plan without running any gate."""
     susunan = urutan(daftar)
@@ -184,19 +196,29 @@ def rencana(
 
     for gid in susunan:
         item = peta[gid]
-        sidik = sidik_masukan(akar, item.get("masukan", []))
+        sidik, sidik_berkas = _sidik_dan_berkas(akar, item.get("masukan", []))
         perintah = list(item["perintah"])
         deps = item.get("bergantung", [])
         hulu_jalan = any(h in akan_jalan for h in deps)
         perlu, alasan = _tentukan_alasan(cache_aktif.get(gid), sidik, perintah, hulu_jalan)
         if perlu:
             akan_jalan.add(gid)
-        hasil.append({
+        baris = {
             "id": gid,
             "jalankan": perlu,
             "alasan": alasan,
             "sidik": sidik,
-        })
+        }
+        if rinci and alasan == _ALASAN_MASUKAN_BERUBAH:
+            lama = cache_aktif[gid].get("sidik_berkas")
+            if isinstance(lama, dict):
+                baris["berkas_berubah"] = sorted(
+                    path for path in lama.keys() | sidik_berkas.keys()
+                    if lama.get(path) != sidik_berkas.get(path)
+                )
+            else:
+                baris["berkas_berubah"] = None
+        hasil.append(baris)
 
     return hasil
 
@@ -232,7 +254,7 @@ def jalankan(
         item = peta[gid]
         perintah = list(item["perintah"])
         deps = item.get("bergantung", [])
-        sidik = sidik_masukan(akar, item.get("masukan", []))
+        sidik, sidik_berkas = _sidik_dan_berkas(akar, item.get("masukan", []))
 
         if any(h in gagal_ronde for h in deps):
             gagal_ronde.add(gid)
@@ -273,6 +295,7 @@ def jalankan(
             "perintah": perintah,
             "rc": rc,
             "waktu": waktu,
+            "sidik_berkas": sidik_berkas,
         }
         _simpan_cache(cache_file, cache)
 
@@ -309,15 +332,27 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--cache", default=None, help="Cache JSON path (default: <akar>/.uji_berdampak/cache.json)")
     parser.add_argument("--paksa", action="store_true", help="Force all gates to run")
     parser.add_argument("--rencana", action="store_true", help="Print plan without running gates")
+    parser.add_argument("--rinci", action="store_true", help="Show changed input paths in plan mode")
     args = parser.parse_args(argv)
+    if args.rinci and not args.rencana:
+        parser.error("--rinci requires --rencana")
 
     akar = Path(args.akar)
     cache_path = Path(args.cache) if args.cache else akar / ".uji_berdampak" / "cache.json"
     daftar = json.loads(Path(args.registri).read_text(encoding="utf-8"))
 
     if args.rencana:
-        baris = rencana(daftar, akar, muat_cache(cache_path))
+        baris = rencana(daftar, akar, muat_cache(cache_path), rinci=args.rinci)
         _cetak_tabel(baris, mode_rencana=True)
+        if args.rinci:
+            for row in baris:
+                if "berkas_berubah" in row:
+                    paths = row["berkas_berubah"]
+                    detail = ", ".join(paths) if paths else (
+                        "rincian cache lama tidak tersedia" if paths is None
+                        else "pola masukan berubah"
+                    )
+                    print(f"{row['id']}: {detail}")
         return 0
 
     baris = jalankan(daftar, akar, cache_path, paksa=args.paksa)
